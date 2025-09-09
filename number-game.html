@@ -1,0 +1,66 @@
+<!-- <h1>Guess the Number</h1>
+<input id="guessnumber" type="number">
+<button onclick="check()">Check</button>
+<p id="result">You are wrong/right</p>
+
+<script>
+    var guessnumber = document.getElementById("guessnumber")
+    var result = document.getElementById("result")
+    var randomNumber = Math.floor(Math.random() * 10) + 1
+
+    function check() {
+        var enterednumber = Number(guessnumber.value)
+        if (randomNumber === enterednumber) {
+            result.textContent = "Right! You guessed the number."
+        } else {
+            result.textContent = "Wrong! Try again."
+        }
+    }
+</script> -->
+<!-- <input id="guessnumber">
+<button onclick="check()">Check</button>
+<p id="result">You are wrong/right</p>
+
+<script>
+    var guessnumber = document.getElementById("guessnumber");
+    var result = document.getElementById("result");
+    var randomNumber = Math.floor(Math.random() * 10) + 1;
+
+    function check() {
+        var enterednumber = parseInt(guessnumber.value);
+
+        if (randomNumber === enterednumber) {
+            result.innerHTML = "✅ You are right!";
+        } else {
+            result.innerHTML = "❌ You are wrong! The number was " + randomNumber;
+        }
+    }
+</script> -->
+
+<input id="guessnumber" placeholder="Enter number 1-10">
+<button onclick="check()">Check</button>
+<p id="result">Guess the number!</p>
+
+<script>
+    var guessnumber = document.getElementById("guessnumber");
+    var result = document.getElementById("result");
+    var randomNumber = Math.floor(Math.random() * 10) + 1; // number stays same until guessed
+
+    function check() {
+        var enterednumber = parseInt(guessnumber.value);
+
+        if (isNaN(enterednumber)) {
+            result.innerHTML = "⚠️ Please enter a valid number!";
+            return;
+        }
+
+        if (randomNumber === enterednumber) {
+            result.innerHTML = "🎉 You are right! The number was " + randomNumber;
+        } else if (enterednumber < randomNumber) {
+            result.innerHTML = "⬆️ Too low! Try again.";
+        } else {
+            result.innerHTML = "⬇️ Too high! Try again.";
+        }
+    }
+</script>
+
